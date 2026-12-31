@@ -91,7 +91,7 @@ struct SettingsView: View {
             LabeledContent("Lautsprecher") { Text("\(state.output.name), \(Int(state.output.delay * 1000)) ms ausgeglichen") }
             Toggle("Beim ersten Hören Wortzeiten lernen", isOn: $state.listen)
             if state.deaf { HStack { Text("Der Mac-Ton kommt nicht an. Bitte erlauben."); Spacer(); Button("Tonaufnahme öffnen") { AppDelegate.openCapture() } } }
-            if let app = state.denied { HStack { Text("Wortlicht darf \(app) noch nicht lesen."); Spacer(); Button("Automation öffnen") { AppDelegate.openAutomation() } } }
+            if let app = state.denied { HStack { Text("MassiveLyrics darf \(app) noch nicht lesen."); Spacer(); Button("Automation öffnen") { AppDelegate.openAutomation() } } }
         }
     }
     private func pick() {

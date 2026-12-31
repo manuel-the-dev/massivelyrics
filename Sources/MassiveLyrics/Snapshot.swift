@@ -3,7 +3,7 @@ import Metal
 import LyricsCore
 
 /// Zum Prüfen: rendert einzelne Bilder des Übungstexts in PNG-Dateien.
-/// Wortlicht --snapshot <Vorlage> <Palette> <Schrift> <Ordner> <Zeit> [<Zeit> …]
+/// MassiveLyrics --snapshot <Vorlage> <Palette> <Schrift> <Ordner> <Zeit> [<Zeit> …]
 enum Snapshot {
     static func run(_ a: [String]) {
         guard a.count >= 5, let r = Renderer(), let tpl = Template(rawValue: a[0]) else { print("Aufruf falsch"); exit(1) }

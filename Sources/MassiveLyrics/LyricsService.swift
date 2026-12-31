@@ -9,7 +9,7 @@ struct LyricsService {
     private struct Entry: Decodable { var duration: Double?; var hasWordSync: Bool?; var syncedLyrics: String?; var lyricsfile: String?; var plainLyrics: String?; var instrumental: Bool? }
 
     static let folder: URL = {
-        let u = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("Wortlicht/Songtexte")
+        let u = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("MassiveLyrics/Songtexte")
         try? FileManager.default.createDirectory(at: u, withIntermediateDirectories: true)
         return u
     }()

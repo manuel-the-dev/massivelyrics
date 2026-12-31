@@ -1,4 +1,4 @@
-# Wortlicht
+# MassiveLyrics
 
 Songtexte als lebendiges Wallpaper für den Mac: Jedes Wort erscheint, wenn es gesungen wird, vor Szenen, die auf die Musik reagieren. Kostenlos.
 
@@ -9,13 +9,13 @@ Songtexte als lebendiges Wallpaper für den Mac: Jedes Wort erscheint, wenn es g
 
 ## Laden
 
-**[Wortlicht.zip herunterladen](https://github.com/manuel-the-dev/wortlicht/releases/latest/download/Wortlicht.zip)**
+**[MassiveLyrics.zip herunterladen](https://github.com/manuel-the-dev/massivelyrics/releases/latest/download/MassiveLyrics.zip)**
 
 Braucht einen Mac mit Apple-Chip und macOS 26 oder neuer.
 
-1. Zip öffnen und Wortlicht in den Ordner «Programme» ziehen.
-2. Wortlicht öffnen. macOS blockiert die App beim ersten Mal, weil sie nicht bei Apple beglaubigt ist.
-3. Systemeinstellungen → Datenschutz & Sicherheit → ganz unten bei Wortlicht «Dennoch öffnen».
+1. Zip öffnen und MassiveLyrics in den Ordner «Programme» ziehen.
+2. MassiveLyrics öffnen. macOS blockiert die App beim ersten Mal, weil sie nicht bei Apple beglaubigt ist.
+3. Systemeinstellungen → Datenschutz & Sicherheit → ganz unten bei MassiveLyrics «Dennoch öffnen».
 4. Zugriff auf Apple Music oder Spotify und auf den Ton des Macs erlauben, dann einen Song abspielen.
 5. Für genaues Timing: Einstellungen → Allgemein → «Hörmodell laden» (rund 550 MB, einmalig).
 

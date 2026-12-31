@@ -12,7 +12,7 @@ final class Recorder {
     func start(_ seconds: Double, to folder: URL? = nil) {
         guard timer == nil else { return finish() }
         let f = DateFormatter(); f.dateFormat = "yyyy-MM-dd HH.mm.ss"
-        let u = (folder ?? FileManager.default.urls(for: .moviesDirectory, in: .userDomainMask)[0]).appendingPathComponent("Wortlicht \(f.string(from: Date())).mp4")
+        let u = (folder ?? FileManager.default.urls(for: .moviesDirectory, in: .userDomainMask)[0]).appendingPathComponent("MassiveLyrics \(f.string(from: Date())).mp4")
         guard let w = try? AVAssetWriter(outputURL: u, fileType: .mp4) else { state.recording = nil; return }
         let i = AVAssetWriterInput(mediaType: .video, outputSettings: [AVVideoCodecKey: AVVideoCodecType.h264, AVVideoWidthKey: 1920, AVVideoHeightKey: 1080, AVVideoCompressionPropertiesKey: [AVVideoAverageBitRateKey: 16_000_000]])
         i.expectsMediaDataInRealTime = true

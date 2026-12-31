@@ -19,7 +19,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_AudioCapture")!)
     }
 
-    /// Nur eine Wortlicht gleichzeitig: Zwei legen ihre Szenen übereinander, dann wirkt das Menü der verdeckten nicht. Die neu geöffnete ersetzt die alte.
+    /// Nur eine MassiveLyrics gleichzeitig: Zwei legen ihre Szenen übereinander, dann wirkt das Menü der verdeckten nicht. Die neu geöffnete ersetzt die alte.
     private func replaceOthers() {
         let others = NSRunningApplication.runningApplications(withBundleIdentifier: Bundle.main.bundleIdentifier ?? "").filter { $0.processIdentifier != getpid() }
         guard !others.isEmpty else { return }
@@ -40,7 +40,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         renderer = r; state.scenes = sc
         overlay = OverlayController(state: state, renderer: r, scenes: sc); recorder = Recorder(state: state, renderer: r, scenes: sc)
         item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
-        item.button?.image = NSImage(systemSymbolName: "quote.bubble.fill", accessibilityDescription: "Wortlicht")
+        item.button?.image = NSImage(systemSymbolName: "quote.bubble.fill", accessibilityDescription: "MassiveLyrics")
         list.delegate = self
         item.button?.target = self; item.button?.action = #selector(clicked); item.button?.sendAction(on: [.leftMouseUp, .rightMouseUp])
         glass = GlassMenu(state: state) { [weak self] in self?.showSettings() }
@@ -134,7 +134,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     @objc private func showSettings() {
         if settings == nil {
             let w = NSWindow(contentViewController: NSHostingController(rootView: SettingsView(state: state, record: { [weak self] in self?.recorder?.start($0) })))
-            w.title = "Wortlicht"; w.styleMask = [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView]; w.setContentSize(NSSize(width: 860, height: 680)); w.isReleasedWhenClosed = false
+            w.title = "MassiveLyrics"; w.styleMask = [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView]; w.setContentSize(NSSize(width: 860, height: 680)); w.isReleasedWhenClosed = false
             w.center(); settings = w
             // Im Vordergrund-Modus muss das Fenster über dem Text bleiben
             levels = state.$above.sink { w.level = $0 ? NSWindow.Level(rawValue: NSWindow.Level.floating.rawValue + 1) : .normal }

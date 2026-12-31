@@ -22,7 +22,7 @@ final class SystemTap {
     private func start() -> Bool {
         guard !running else { return true }
         let d = CATapDescription(stereoGlobalTapButExcludeProcesses: [])
-        d.isPrivate = true; d.muteBehavior = .unmuted; d.name = "Wortlicht"
+        d.isPrivate = true; d.muteBehavior = .unmuted; d.name = "MassiveLyrics"
         guard AudioHardwareCreateProcessTap(d, &tap) == noErr else { return false }
         var a = AudioObjectPropertyAddress(mSelector: kAudioTapPropertyFormat, mScope: kAudioObjectPropertyScopeGlobal, mElement: kAudioObjectPropertyElementMain)
         var f = AudioStreamBasicDescription(), n = UInt32(MemoryLayout<AudioStreamBasicDescription>.size)
@@ -30,7 +30,7 @@ final class SystemTap {
               let output = AVAudioFormat(commonFormat: .pcmFormatFloat32, sampleRate: 16000, channels: 2, interleaved: false),
               let conv = AVAudioConverter(from: input, to: output) else { stop(); return false }
         let desc: [String: Any] = [
-            kAudioAggregateDeviceNameKey: "Wortlicht Zuhören", kAudioAggregateDeviceUIDKey: UUID().uuidString,
+            kAudioAggregateDeviceNameKey: "MassiveLyrics Zuhören", kAudioAggregateDeviceUIDKey: UUID().uuidString,
             kAudioAggregateDeviceIsPrivateKey: true, kAudioAggregateDeviceTapAutoStartKey: true,
             kAudioAggregateDeviceTapListKey: [[kAudioSubTapUIDKey: d.uuid.uuidString, kAudioSubTapDriftCompensationKey: true]],
         ]

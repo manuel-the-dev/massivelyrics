@@ -7,7 +7,7 @@ import Foundation
     enum Phase: Equatable { case missing, loading(Double), checking, ready, failed(String) }
     @Published private(set) var phase: Phase = SongListener.available ? .ready : .missing
     var onReady: () -> Void = {}
-    nonisolated private static let source = URL(string: "https://github.com/manuel-the-dev/wortlicht/releases/download/v1.0/Aligner.mlmodelc.zip")!
+    nonisolated private static let source = URL(string: "https://github.com/manuel-the-dev/massivelyrics/releases/download/v1.0/Aligner.mlmodelc.zip")!
     nonisolated private static let sum = "eb213e63fef5e979c95f44d7d00571638c05eacc2d20fd0e7d6c065c98d6bd9e"
     private var session: URLSession?
 
